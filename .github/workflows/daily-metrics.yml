@@ -1,0 +1,39 @@
+name: Daily metrics
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch metrics
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python3 scripts/fetch_metrics.py
+
+      - name: Commit metrics if changed
+        run: |
+          if [ ! -f data/latest-metrics.json ]; then
+            echo "No metrics file written; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest-metrics.json
+          if git diff --cached --quiet; then
+            echo "Metrics unchanged; skipping commit."
+            exit 0
+          fi
+          git commit -m "Update latest social metrics"
+          git push
