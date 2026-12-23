@@ -24,7 +24,7 @@ REQUEST_TIMEOUT_SECONDS = 45
 PUBLISH_WAIT_SECONDS = 2
 GEMINI_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-2.5-flash-lite:generateContent"
+    "gemini-3.5-flash-lite:generateContent"
 )
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 THREADS_CREATE_URL = "https://graph.threads.net/v1.0/me/threads"
@@ -360,7 +360,7 @@ def generate_post(
     def try_providers(active_prompt: str) -> str | None:
         if gemini_key:
             try:
-                print("Trying Gemini gemini-2.5-flash-lite...")
+                print("Trying Gemini gemini-3.5-flash-lite...")
                 return call_gemini(gemini_key, active_prompt, secrets)
             except Exception as exc:
                 message = redact(str(exc), secrets)
