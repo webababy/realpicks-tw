@@ -14,7 +14,8 @@ from pathlib import Path
 from typing import Any
 
 TAIPEI = timezone(timedelta(hours=8))
-OUTPUT_PATH = Path("data/latest-metrics.json")
+OUTPUT_PATH = Path("data/metrics_latest.json")
+LEGACY_OUTPUT_PATH = Path("data/latest-metrics.json")
 REQUIRED_ENV = ("THREADS_ACCESS_TOKEN", "IG_ACCESS_TOKEN", "IG_USER_ID")
 USER_AGENT = "realpicks-tw-metrics/1.0"
 REQUEST_TIMEOUT_SECONDS = 30
@@ -182,11 +183,13 @@ def main() -> int:
     )
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    OUTPUT_PATH.write_text(serialized, encoding="utf-8")
     print(f"Wrote {OUTPUT_PATH}")
+    # Keep the previous filename in sync for any existing local consumers.
+    if LEGACY_OUTPUT_PATH != OUTPUT_PATH:
+        LEGACY_OUTPUT_PATH.write_text(serialized, encoding="utf-8")
+        print(f"Wrote {LEGACY_OUTPUT_PATH}")
     return 0
 
 
