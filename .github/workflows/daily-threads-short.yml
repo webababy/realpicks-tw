@@ -2,7 +2,7 @@ name: Daily Threads short post
 
 on:
   schedule:
-    - cron: '0 1,10 * * *'
+    - cron: '6 1,10 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
