@@ -46,6 +46,10 @@ DISCLAIMER_MARKERS = (
     "業配",
     "廣告合作",
     "合作邀約",
+    "分潤",
+    "回饋",
+    "價格不變",
+    "價格一樣",
 )
 SALESY_MARKERS = (
     "立即購買",
@@ -130,69 +134,122 @@ def read_recent_posts(path: Path, limit: int = RECENT_POST_LIMIT) -> list[dict[s
     return entries[-limit:]
 
 
+# Verified Shopee affiliate short links already used on this site.
+# Do not add a URL that is not in this map.
+VERIFIED_PRODUCTS: dict[str, dict[str, Any]] = {
+    "dryer": {
+        "name": "折疊式小型乾衣機",
+        "url": "https://s.shopee.tw/AKd8zKLpW4",
+        "keywords": ("乾衣機", "烘衣機", "小型乾衣"),
+        "reply": "租屋衣服晾不乾的話，我是看這台小型乾衣機。放這，有需要自己看規格：",
+    },
+    "shoe_dryer": {
+        "name": "除臭烘鞋機",
+        "url": "https://s.shopee.tw/2VuHexFiLG",
+        "keywords": ("烘鞋",),
+        "reply": "下雨天鞋子濕掉，我後來是看這台烘鞋機。放這，規格自己看：",
+    },
+    "gloves": {
+        "name": "防風觸控騎車手套",
+        "url": "https://s.shopee.tw/80FE1w57Is",
+        "keywords": ("手套",),
+        "reply": "騎車手冷又想滑手機的話，我是看這雙可以觸控的防風手套。放這，規格自己看：",
+    },
+    "warmer_pack": {
+        "name": "韓國軍人暖暖包",
+        "url": "https://s.shopee.tw/9V414unaFT",
+        "keywords": ("暖暖包",),
+        "reply": "騎車想在口袋塞個暖的，我是看這種暖暖包。放這，有需要自己看：",
+    },
+    "hand_warmer": {
+        "name": "磁吸分離式暖手寶",
+        "url": "https://s.shopee.tw/3LTNjVDyOR",
+        "keywords": ("暖手寶", "暖手"),
+        "reply": "坐著做事手冷的話，我是看這顆暖手寶。放這，規格自己看：",
+    },
+    "vest": {
+        "name": "石墨烯發熱背心",
+        "url": "https://s.shopee.tw/A00HfndYES",
+        "keywords": ("發熱背心", "背心"),
+        "reply": "室內冷又不想開整晚暖氣的話，我是看這件發熱背心。放這，規格自己看：",
+    },
+    "shawl": {
+        "name": "帶帽電熱披肩",
+        "url": "https://s.shopee.tw/2qX7sOgUs0",
+        "keywords": ("披肩",),
+        "reply": "坐在位子上肩膀容易冷的話，我是看這件電熱披肩。放這，規格自己看：",
+    },
+}
+VERIFIED_URLS = frozenset(item["url"] for item in VERIFIED_PRODUCTS.values())
+SELF_REPLY_WAIT_SECONDS = 3
+
 TOPIC_BANK: tuple[dict[str, Any], ...] = (
     {
         "id": "rental_appliance",
         "name": "租屋家電踩雷與二選一",
         "angles": (
-            "除濕機跟小型乾衣機只能買一台，租屋沒陽台的人先買哪個",
-            "烘鞋機到底值不值得買，還是塞報紙、放除濕機旁邊就夠",
-            "晚上睡覺用電熱毯還是開暖氣，哪個比較不後悔",
-            "小型乾衣機烘完衣服會不會有怪味、很皺，買之前最該問的一件事",
+            "租屋沒陽台，衣服晾不乾。除濕機跟小型乾衣機只能買一台，問大家是除濕派還是乾衣機派",
+            "下雨天鞋子濕掉，問大家會塞報紙，還是直接用烘鞋機",
+            "晚上睡覺腳冰，問大家是電熱毯派，還是棉被加厚派",
+            "在家做事手冷，問大家是握暖手寶，還是戴手套硬撐",
+            "辦公室冷氣太強肩膀冷，問大家是披電熱披肩，還是多穿一件外套",
         ),
-        "keywords": ("除濕", "乾衣", "烘衣", "烘鞋", "電熱毯", "暖氣", "晾"),
+        "keywords": ("除濕", "乾衣", "烘衣", "烘鞋", "電熱毯", "暖氣", "晾", "暖手", "披肩", "背心"),
         "fallbacks": (
-            "租屋沒陽台，除濕機跟小型乾衣機只能買一台的話，我會選乾衣機。除濕機是讓房間不潮，衣服該不乾還是不乾。\n你們家是先買哪一台？",
-            "烘鞋機我本來覺得是智商稅，鞋子塞報紙就好。結果淋一場雨回來，報紙換了兩輪隔天鞋墊還是濕的。\n有買烘鞋機的，真的差很多嗎？",
-            "電熱毯跟暖氣只能留一個，我選電熱毯。暖氣開整晚隔天看電費會心痛，電熱毯至少只暖被窩那一塊。\n但電熱毯睡到一半熱醒的人也不少，你們是哪派？",
+            "租屋沒陽台，衣服晾兩天摸起來還是濕的。除濕機跟小型乾衣機只能買一台的話，你們是除濕派，還是乾衣機派？",
+            "下雨天鞋子濕掉，塞報紙我換了兩輪，隔天鞋墊還是濕的。你們是塞報紙派，還是直接烘鞋機派？",
+            "晚上睡覺腳冰，電熱毯跟把棉被加厚只能選一個的話，我比較想先顧被窩。你們是電熱毯派，還是棉被加厚派？",
+            "在家坐著做事，手冷到不想打字。你們是握暖手寶派，還是戴手套硬撐派？",
+            "辦公室冷氣一開，肩膀先冷。你們是披電熱披肩派，還是多穿一件外套派？",
         ),
     },
     {
         "id": "scooter_commute",
         "name": "機車通勤避坑",
         "angles": (
-            "防風手套太厚，等紅燈滑不動手機，每次都要整隻脫掉",
-            "雨衣穿了脖子、袖口還是進水，到底是雨衣問題還是穿法問題",
-            "安全帽鏡片一起霧前面就看不清楚，防霧片到底有沒有用",
-            "冬天騎車手把套跟手套，裝一個就夠還是兩個都要",
+            "冬天騎車手冷，問大家是戴手套派，還是口袋塞暖暖包派",
+            "防風手套太厚，等紅燈滑不動手機，問大家是厚手套派還是能觸控的薄手套派",
+            "雨衣穿了脖子、袖口還是進水，問大家是雨衣太短，還是穿法有問題",
+            "安全帽鏡片一起霧，問大家是貼防霧片派，還是開一條縫派",
         ),
-        "keywords": ("騎車", "機車", "手套", "雨衣", "安全帽", "鏡片", "手把"),
+        "keywords": ("騎車", "機車", "手套", "雨衣", "安全帽", "鏡片", "手把", "暖暖包"),
         "fallbacks": (
-            "防風手套買太厚的下場，就是等紅燈想看導航完全滑不動，只能整隻脫掉，脫完手指直接凍僵。\n有人找到真的戴著也能滑手機的嗎？",
-            "雨衣明明穿了，騎到公司脖子跟袖口還是濕一片，裡面的毛衣也跟著潮。\n是我雨衣買太短，還是大家都會遇到這種事？",
-            "安全帽鏡片一起霧，前面整片白掉，只能開一條縫讓風吹進來，冷風直接灌眼睛。\n貼防霧片的人來說說，到底撐不撐得過一整個冬天？",
+            "冬天騎車到路口，手就冷到握不穩。你們是戴手套派，還是口袋塞暖暖包派？",
+            "防風手套買太厚，等紅燈想看導航完全滑不動，只能整隻脫掉。你們是厚手套派，還是能觸控的薄手套派？",
+            "雨衣明明穿了，騎到公司脖子跟袖口還是濕一片。是雨衣買太短，還是穿法有問題？",
+            "安全帽鏡片一起霧，前面整片白掉，冷風直接灌眼睛。你們是貼防霧片派，還是開一條縫派？",
         ),
     },
     {
         "id": "charging_desk",
         "name": "3C 充電與桌面耗材",
         "angles": (
-            "便宜充電線用沒幾個月，接頭就開始接觸不良要喬角度",
-            "多孔快充頭寫的總瓦數很高，插兩個裝置就一起變慢",
-            "充電線越買越長還是越買越短，桌上一堆線到底怎麼收",
-            "行動電源放包包一段時間就沒電，是不是根本沒在用也會耗電",
+            "便宜充電線用沒幾個月就接觸不良，問大家是壞了再換便宜的，還是一次買好一點",
+            "多孔快充頭插兩個裝置就一起變慢，問大家是看總瓦數，還是看單孔輸出",
+            "桌上充電線越收越多，問大家是固定一條放桌上，還是出門就拔走",
+            "行動電源放包包一段時間就沒電，問大家是不是沒在用也會耗電",
         ),
         "keywords": ("充電", "快充", "傳輸線", "行動電源", "插座", "桌面"),
         "fallbacks": (
-            "便宜充電線大概都撐不到半年，接頭那邊開始接觸不良，要喬一個角度才充得進去。\n你們有用超過一年都沒壞的平價線嗎？",
-            "多孔快充頭包裝寫總瓦數很高，結果手機跟耳機一起插，兩個都變慢充。\n買之前要看單孔輸出這件事，是不是很多人跟我一樣後來才知道？",
-            "桌上充電線越收越多，短的不夠長、長的又纏成一團，最後每條都在那邊卡灰塵。\n你們是固定一條放桌上，還是出門就拔走？",
+            "便宜充電線大概都撐不到半年，接頭那邊開始接觸不良，要喬一個角度才充得進去。你們是壞了再換一條便宜的，還是一次買好一點？",
+            "多孔快充頭包裝寫總瓦數很高，結果手機跟耳機一起插，兩個都變慢充。你們買的時候是看總瓦數，還是看單孔輸出？",
+            "桌上充電線越收越多，短的不夠長、長的又纏成一團。你們是固定一條放桌上，還是出門就拔走？",
         ),
     },
     {
         "id": "cheap_vs_once",
         "name": "小資省錢 vs 買貴一次到位",
         "angles": (
-            "哪些日常用品買百元的就夠，哪些買便宜一定後悔",
-            "雨傘買便宜的用幾次就翻掉，貴的又常常忘在店裡",
-            "延長線、拖鞋這種小東西，省錢買跟多花一點差在哪",
-            "為了省錢買了一堆替代品，最後反而花更多的經驗",
+            "日常用品哪些買百元的就夠，問大家是先買便宜的，還是一次買到位",
+            "雨傘買便宜的用幾次就翻掉，問大家是買便宜一直換，還是買一支用很久",
+            "延長線這種小東西，問大家是多花一點買，還是壞了再換",
+            "為了省錢買了一堆替代品，最後反而花更多，問大家有沒有這種經驗",
         ),
         "keywords": ("便宜", "百元", "後悔", "省錢", "一次到位", "雨傘", "延長線"),
         "fallbacks": (
-            "我的結論是消耗品買便宜的就好，但每天會用到、壞掉會很煩的東西不要省。充電線跟雨傘我就是省錯地方。\n你們有哪個東西是買便宜後悔到現在的？",
-            "雨傘買便宜的，颱風天翻一次骨架就歪了。可是買好一點的，又很容易忘在便利商店。\n所以雨傘到底該買便宜一直換，還是買一支用很久？",
-            "延長線我以前都挑最便宜的，後來才發現插孔鬆到插頭輕輕一碰就掉。\n這種每天在用的小東西，你們會多花一點買，還是壞了再換？",
+            "我的結論是消耗品買便宜的就好，但每天會用到、壞掉會很煩的東西不要省。充電線跟雨傘我就是省錯地方。你們有哪個東西是買便宜後悔到現在的？",
+            "雨傘買便宜的，颱風天翻一次骨架就歪了。可是買好一點的，又很容易忘在便利商店。你們是買便宜一直換，還是買一支用很久？",
+            "延長線我以前都挑最便宜的，後來才發現插孔鬆到插頭輕輕一碰就掉。這種每天在用的小東西，你們會多花一點買，還是壞了再換？",
         ),
     },
 )
@@ -289,24 +346,23 @@ def build_prompt(
 ) -> str:
     recent_block = recent_angles_block(recent_entries)
     examples = "\n".join(f"- {item}" for item in topic["fallbacks"][:2])
-    return f"""你是住在台灣的一般上班族，在 Threads 上隨手發一則自己的生活吐槽或疑問。不是小編，不是賣東西的帳號。
+    return f"""你是住在台灣的一般人，在 Threads 隨手發一則生活裡的站隊問題。不是小編，不是賣東西的帳號。
 
 這次的主題分類：{topic["name"]}
 這次要寫的具體角度：{angle}
 
-寫法：
+寫法（對齊台灣 Threads 上比較容易被回覆的短文）：
 - 繁體中文（台灣用語），2 到 4 句，全篇 120 字以內
-- 像真人打字：可以有口語、可以有一點情緒，但不要演
-- 要有明確的二選一、反直覺的看法，或一個很具體的踩雷細節，讓看到的人想回一句自己的經驗
-- 最後一句是一個具體的問句，問對方的經驗或選擇
-- 可以換行，但不要條列
+- 先寫一個很具體的日常場景或麻煩，例如租屋衣服晾不乾、下雨鞋子濕掉、騎車等紅燈手冷。不要用商品名開頭
+- 最後一句一定是讓人站隊的二選一問句，句型像「你們冬天是電熱毯派，還是棉被加厚派？」或「下雨天鞋子濕掉你們會塞報紙還是直接烘鞋機？」
+- 像真人打字：可以有口語，但不要演，不要條列
 
 禁止：
-- 不要放任何網址、連結、hashtag、價格、品牌或型號
-- 不要推銷、不要叫人去買、不要提到商品清單
-- 不要用「脆友」「脆友們」「大家覺得呢」「推薦給你」「你是否」「讓我們」「不僅」「冬天好冷」這類小編或 AI 口吻
-- 不要用「大家好」開頭，不要加表情符號，不要加免責聲明
-- 不要寫成「冬天好冷，推薦你買○○」這種購物推薦
+- 主文不要放任何網址、連結、hashtag、價格、品牌或型號
+- 不要推銷、不要叫人去買、不要說連結在留言或主頁
+- 不要寫分潤、回饋、價格不變這類說明
+- 不要用「脆友」「大家覺得呢」「推薦給你」「你是否」「讓我們」「不僅」「冬天好冷」這類小編或 AI 口吻
+- 不要用「大家好」開頭，不要加表情符號
 
 語氣參考（不要照抄）：
 {examples}
@@ -616,14 +672,80 @@ def threads_form_post(url: str, fields: dict[str, str], secrets: list[str]) -> A
     )
 
 
-def publish_threads_post(text: str, access_token: str, secrets: list[str]) -> dict[str, str]:
+
+def match_verified_product(text: str) -> dict[str, Any] | None:
+    """Return the verified product named earliest in the post, if any."""
+    hits: list[tuple[int, dict[str, Any]]] = []
+    for product in VERIFIED_PRODUCTS.values():
+        positions = [text.find(keyword) for keyword in product["keywords"] if keyword in text]
+        if positions:
+            hits.append((min(positions), product))
+    if not hits:
+        return None
+    hits.sort(key=lambda item: item[0])
+    return hits[0][1]
+
+
+def build_self_reply(text: str) -> str | None:
+    product = match_verified_product(text)
+    if product is None:
+        return None
+    reply = f"{product['reply']}{product['url']}"
+    problems = validate_self_reply(reply, product["url"])
+    if problems:
+        print("Planned self-reply failed checks: " + "; ".join(problems), file=sys.stderr)
+        return None
+    return reply
+
+
+def validate_self_reply(reply: str, expected_url: str) -> list[str]:
+    problems: list[str] = []
+    if expected_url not in VERIFIED_URLS:
+        problems.append("URL is not a verified affiliate link")
+    found = re.findall(r"https://s\.shopee\.tw/[A-Za-z0-9]+", reply)
+    if found != [expected_url]:
+        problems.append("self-reply must contain exactly the matched verified link")
+    if reply.count("http") != 1:
+        problems.append("self-reply must contain exactly one URL")
+    for marker in DISCLAIMER_MARKERS:
+        if marker in reply:
+            problems.append(f"disclaimer marker: {marker}")
+            break
+    for marker in ("立即購買", "限時優惠", "下單", "點擊連結", "點我購買", "折扣碼"):
+        if marker in reply:
+            problems.append(f"salesy tone: {marker}")
+            break
+    if len(reply) > THREADS_TEXT_LIMIT:
+        problems.append("self-reply is too long")
+    return problems
+
+
+def print_planned_posts(text: str, reply: str | None) -> None:
+    print("Main post:")
+    print(text)
+    print("Self-reply:")
+    if reply:
+        print(reply)
+    else:
+        print("(no self-reply for this topic)")
+
+
+def publish_threads_post(
+    text: str,
+    access_token: str,
+    secrets: list[str],
+    reply_to_id: str | None = None,
+) -> dict[str, str]:
+    fields = {
+        "media_type": "TEXT",
+        "text": text,
+        "access_token": access_token,
+    }
+    if reply_to_id:
+        fields["reply_to_id"] = reply_to_id
     created = threads_form_post(
         THREADS_CREATE_URL,
-        {
-            "media_type": "TEXT",
-            "text": text,
-            "access_token": access_token,
-        },
+        fields,
         secrets,
     )
     creation_id = created.get("id") if isinstance(created, dict) else None
@@ -718,7 +840,8 @@ def main(argv: list[str] | None = None) -> int:
         print("Generation failed; using a prepared post for this topic.", file=sys.stderr)
         text = fallback
 
-    print(text)
+    reply = build_self_reply(text)
+    print_planned_posts(text, reply)
 
     if args.dry_run:
         print("Dry run: skipped Threads publish and log update.")
@@ -730,16 +853,37 @@ def main(argv: list[str] | None = None) -> int:
         print(redact(f"Failed to publish Threads post: {exc}", secrets), file=sys.stderr)
         return 1
 
-    entry = {
+    entry: dict[str, Any] = {
         "timestamp": published["timestamp"],
         "text": text,
         "topic": topic["id"],
         "post_id": published["post_id"],
         "permalink": published["permalink"],
     }
-    append_log(LOG_PATH, entry)
     permalink = published["permalink"] or published["post_id"]
     print(f"Published Threads post: {permalink}")
+
+    if reply:
+        time.sleep(SELF_REPLY_WAIT_SECONDS)
+        try:
+            replied = publish_threads_post(
+                reply,
+                threads_token,
+                secrets,
+                reply_to_id=published["post_id"],
+            )
+        except Exception as exc:
+            entry["self_reply_error"] = redact(str(exc), secrets)
+            print(redact(f"Main post is up, but self-reply failed: {exc}", secrets), file=sys.stderr)
+        else:
+            entry["self_reply"] = reply
+            entry["self_reply_id"] = replied["post_id"]
+            entry["self_reply_permalink"] = replied["permalink"]
+            print(f"Published self-reply: {replied['permalink'] or replied['post_id']}")
+    else:
+        print("No verified product matched; skipped self-reply.")
+
+    append_log(LOG_PATH, entry)
     print(f"Appended {LOG_PATH}")
     return 0
 
