@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webababy.github.io/realpicks-tw/sitemap.xml

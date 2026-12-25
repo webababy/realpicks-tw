@@ -3,317 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="日常實用好物｜實測整理台灣日常實用好物｜保暖・收納・高CP選品筆記">
+  <title>日常實用好物｜租屋、通勤、保暖選購比較｜@realpicks.tw</title>
+  <meta name="description" content="整理台灣租屋族和通勤族常遇到的選購問題：雨天乾衣和烘鞋、機車通勤保暖、租屋和辦公室局部保暖。先看適合誰、不適合誰，再決定要不要買。">
+  <link rel="canonical" href="https://webababy.github.io/realpicks-tw/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="日常實用好物">
+  <meta property="og:title" content="日常實用好物｜租屋、通勤、保暖選購比較">
+  <meta property="og:description" content="雨天乾衣和烘鞋、機車通勤保暖、局部保暖的選購比較，先看適合誰、不適合誰。">
+  <meta property="og:url" content="https://webababy.github.io/realpicks-tw/">
   <meta name="theme-color" content="#E86A2B">
-  <title>日常實用好物｜@realpicks.tw</title>
   <link rel="icon" href="assets/avatar.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/avatar.png">
-  <style>
-    :root {
-      --cream: #FAF7F2;
-      --card: #FFFFFF;
-      --ink: #1F1D1A;
-      --muted: #6B6560;
-      --line: #E8E0D6;
-      --orange: #E86A2B;
-      --orange-dark: #C4531C;
-      --orange-soft: #F6E4D8;
-      --shadow: 0 10px 28px rgba(31, 29, 26, 0.06);
-      --radius: 20px;
-      --max: 440px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
-      line-height: 1.55;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      min-height: 100vh;
-    }
-
-    a { color: inherit; }
-
-    .skip {
-      position: absolute;
-      left: -999px;
-      top: 0;
-    }
-
-    .skip:focus {
-      left: 12px;
-      top: 12px;
-      z-index: 10;
-      background: var(--card);
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
-
-    .page {
-      width: min(100%, var(--max));
-      margin: 0 auto;
-      padding: 28px 18px 40px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 8px 4px 22px;
-    }
-
-    .avatar {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      margin: 0 auto 16px;
-      box-shadow: 0 8px 24px rgba(232, 106, 43, 0.22);
-      background: var(--orange);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.7rem;
-      letter-spacing: 0.04em;
-      font-weight: 800;
-    }
-
-    .handle {
-      margin: 6px 0 0;
-      color: var(--orange);
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    .subtitle {
-      margin: 12px auto 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .socials {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 18px;
-    }
-
-    .socials a {
-      min-height: 44px;
-      min-width: 118px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow);
-    }
-
-    .socials a:focus-visible,
-    .product:focus-visible {
-      outline: 3px solid var(--orange);
-      outline-offset: 3px;
-    }
-
-    .kit {
-      margin-top: 22px;
-    }
-
-    .kit h2 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      letter-spacing: 0.02em;
-    }
-
-    .product {
-      display: block;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 16px 14px;
-      margin-bottom: 12px;
-      text-decoration: none;
-      box-shadow: var(--shadow);
-    }
-
-    .product h3 {
-      margin: 0 0 10px;
-      font-size: 1.02rem;
-      line-height: 1.45;
-      font-weight: 700;
-    }
-
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      align-items: baseline;
-      margin-bottom: 14px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .price {
-      color: var(--ink);
-      font-weight: 800;
-      font-size: 1.12rem;
-    }
-
-    .rating { color: #B45309; font-weight: 700; }
-
-    .cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      border-radius: 14px;
-      background: var(--orange);
-      color: #fff;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-    }
-
-    .product:hover .cta,
-    .product:focus-visible .cta {
-      background: var(--orange-dark);
-    }
-
-    footer {
-      margin-top: 28px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.78rem;
-      padding: 0 8px;
-    }
-
-    @media (min-width: 720px) {
-      .page { padding-top: 48px; }
-      .avatar { width: 120px; height: 120px; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "日常實用好物",
+    "url": "https://webababy.github.io/realpicks-tw/",
+    "inLanguage": "zh-Hant-TW"
+  }
+  </script>
 </head>
 <body>
-  <a class="skip" href="#kits">跳到選品清單</a>
-  <main class="page">
-    <header class="hero">
-      <img class="avatar" src="assets/avatar.png" width="120" height="120" alt="日常實用好物品牌頭像">
-      <h1>日常實用好物</h1>
-      <p class="handle">@realpicks.tw</p>
-      <p class="subtitle">實測整理台灣日常實用好物｜保暖・收納・高CP選品筆記</p>
-      <nav class="socials" aria-label="社群連結">
-        <a href="https://www.threads.com/@realpicks.tw" target="_blank" rel="noopener noreferrer">Threads</a>
-        <a href="https://www.instagram.com/realpicks.tw/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </nav>
-    </header>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">日常實用好物<span>@realpicks.tw</span></a>
+    <nav aria-label="社群連結">
+      <a href="https://www.threads.com/@realpicks.tw" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a href="https://www.instagram.com/realpicks.tw/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>租屋、通勤、冬天保暖的選購比較</h1>
+  <p class="lead">把常被問到的「到底該買哪個」整理成比較表，先看適合誰、不適合誰，再決定要不要買。</p>
 
-    <div id="kits">
-      <section class="kit" id="set-4-winter-rental" aria-labelledby="set-4-title">
-        <h2 id="set-4-title">第 4 組｜北部冬季租屋防潮烘衣組</h2>
+  <h2>選購比較</h2>
+  <ul class="guide-list">
+    <li><a href="guides/rainy-day-dryer-shoe-dryer.html"><h3>租屋族雨天乾衣＆烘鞋怎麼挑</h3><p>掛式小型乾衣機和烘鞋機處理的是不同問題，先看你卡的是衣服還是鞋子。</p></a></li>
+    <li><a href="guides/scooter-commute-warmth.html"><h3>台灣冬天機車通勤保暖怎麼配</h3><p>防風觸控手套和暖暖包可以一起用，重點是紅燈時不用脫手套。</p></a></li>
+    <li><a href="guides/local-warmth-home-office.html"><h3>租屋、辦公室局部保暖怎麼選</h3><p>暖手寶顧手，電熱披肩顧肩頸和上半身，先看你冷的是哪裡。</p></a></li>
+  </ul>
 
-        <a class="product" href="https://s.shopee.tw/AKd8zKLpW4" target="_blank" rel="noopener noreferrer sponsored">
-          <h3>折疊式小型乾衣機（BSMI 商檢合格・110V 遙控定時）</h3>
-          <div class="meta">
-            <span class="price">NT$ 859</span>
-          </div>
-          <span class="cta">前往蝦皮看詳情</span>
-        </a>
+  <h2 id="kits">目前整理的商品</h2>
+  <p class="note">價格是 2026 年 12 月 23 日整理時的蝦皮標價，之後可能變動。</p>
 
-        <a class="product" href="https://s.shopee.tw/2VuHexFiLG" target="_blank" rel="noopener noreferrer sponsored">
-          <h3>110V 除臭烘鞋機（五年保固・恆溫定時藍光除臭）</h3>
-          <div class="meta">
-            <span class="price">NT$ 236</span>
-          </div>
-          <span class="cta">前往蝦皮看詳情</span>
-        </a>
-      </section>
+  <h3>北部冬季租屋防潮烘衣</h3>
+  <div class="products">
+    <a class="product" href="https://s.shopee.tw/AKd8zKLpW4" target="_blank" rel="sponsored noopener noreferrer">
+      <h3>折疊式小型乾衣機（BSMI 商檢合格・110V 遙控定時）</h3>
+      <div class="meta"><span class="price">NT$ 859</span></div>
+    </a>
+    <a class="product" href="https://s.shopee.tw/2VuHexFiLG" target="_blank" rel="sponsored noopener noreferrer">
+      <h3>110V 除臭烘鞋機（五年保固・恆溫定時藍光除臭）</h3>
+      <div class="meta"><span class="price">NT$ 236</span></div>
+    </a>
+  </div>
 
-      <section class="kit" id="set-1-hand-warmer" aria-labelledby="set-1-title">
-        <h2 id="set-1-title">第 1 組｜磁吸暖手寶</h2>
+  <h3>磁吸暖手寶</h3>
+  <div class="products">
+    <a class="product" href="https://s.shopee.tw/3LTNjVDyOR" target="_blank" rel="sponsored noopener noreferrer">
+      <h3>【台灣出貨/保固一年】數顯磁吸分離式暖手寶</h3>
+      <div class="meta"><span class="price">NT$ 428</span><span>★ 4.9</span>　已售 148</div>
+    </a>
+    <a class="product" href="https://s.shopee.tw/30qXKtsuOq" target="_blank" rel="sponsored noopener noreferrer">
+      <h3>便攜磁吸二合一暖手寶</h3>
+      <div class="meta"><span class="price">NT$ 358</span><span>★ 5.0</span>　已售 11</div>
+    </a>
+  </div>
 
-        <a class="product" href="https://s.shopee.tw/3LTNjVDyOR" target="_blank" rel="noopener noreferrer sponsored">
-          <h3>【台灣出貨/保固一年】數顯磁吸分離式暖手寶</h3>
-          <div class="meta">
-            <span class="price">NT$ 428</span>
-            <span class="rating">★ 4.9</span>
-            <span>已售 148</span>
-          </div>
-          <span class="cta">前往蝦皮看詳情</span>
-        </a>
+  <h3>USB 電熱保暖</h3>
+  <div class="products">
+    <a class="product" href="https://s.shopee.tw/A00HfndYES" target="_blank" rel="sponsored noopener noreferrer">
+      <h3>小米有品 石墨烯發熱背心（台灣現貨）</h3>
+      <div class="meta"><span class="price">NT$ 899</span><span>★ 5.0</span>　已售 515</div>
+    </a>
+    <a class="product" href="https://s.shopee.tw/2qX7sOgUs0" target="_blank" rel="sponsored noopener noreferrer">
+      <h3>保固1年【2026新款】雙開袖口帶帽電熱披肩（桃園出貨）</h3>
+      <div class="meta"><span class="price">NT$ 638</span><span>★ 5.0</span>　已售 270（近月 196）</div>
+    </a>
+  </div>
 
-        <a class="product" href="https://s.shopee.tw/30qXKtsuOq" target="_blank" rel="noopener noreferrer sponsored">
-          <h3>便攜磁吸二合一暖手寶</h3>
-          <div class="meta">
-            <span class="price">NT$ 358</span>
-            <span class="rating">★ 5.0</span>
-            <span>已售 11</span>
-          </div>
-          <span class="cta">前往蝦皮看詳情</span>
-        </a>
-      </section>
-
-      <section class="kit" id="set-2-usb-heating" aria-labelledby="set-2-title">
-        <h2 id="set-2-title">第 2 組｜USB 電熱保暖</h2>
-
-        <a class="product" href="https://s.shopee.tw/A00HfndYES" target="_blank" rel="noopener noreferrer sponsored">
-          <h3>小米有品 石墨烯發熱背心（台灣現貨）</h3>
-          <div class="meta">
-            <span class="price">NT$ 899</span>
-            <span class="rating">★ 5.0</span>
-            <span>已售 515</span>
-          </div>
-          <span class="cta">前往蝦皮看詳情</span>
-        </a>
-
-        <a class="product" href="https://s.shopee.tw/2qX7sOgUs0" target="_blank" rel="noopener noreferrer sponsored">
-          <h3>保固1年【2026新款】雙開袖口帶帽電熱披肩（桃園出貨）</h3>
-          <div class="meta">
-            <span class="price">NT$ 638</span>
-            <span class="rating">★ 5.0</span>
-            <span>已售 270（近月 196）</span>
-          </div>
-          <span class="cta">前往蝦皮看詳情</span>
-        </a>
-      </section>
-
-      <section class="kit" id="set-3-commute-kit" aria-labelledby="set-3-title">
-        <h2 id="set-3-title">第 3 組｜通勤保暖基本組</h2>
-
-        <a class="product" href="https://s.shopee.tw/9V414unaFT" target="_blank" rel="noopener noreferrer sponsored">
-          <h3>隔日到貨 韓國軍人暖暖包</h3>
-          <div class="meta">
-            <span class="price">NT$ 39</span>
-            <span class="rating">★ 5.0</span>
-            <span>已售 100,000+</span>
-          </div>
-          <span class="cta">前往蝦皮看詳情</span>
-        </a>
-
-        <a class="product" href="https://s.shopee.tw/80FE1w57Is" target="_blank" rel="noopener noreferrer sponsored">
-          <h3>防風德絨觸控騎車保暖手套</h3>
-          <div class="meta">
-            <span class="price">NT$ 99</span>
-            <span class="rating">★ 5.0</span>
-            <span>已售 50</span>
-          </div>
-          <span class="cta">前往蝦皮看詳情</span>
-        </a>
-      </section>
-    </div>
-
-    <footer>本頁精選連結含蝦皮分潤，透過連結購買價格不變。</footer>
-  </main>
+  <h3>通勤保暖</h3>
+  <div class="products">
+    <a class="product" href="https://s.shopee.tw/9V414unaFT" target="_blank" rel="sponsored noopener noreferrer">
+      <h3>隔日到貨 韓國軍人暖暖包</h3>
+      <div class="meta"><span class="price">NT$ 39</span><span>★ 5.0</span>　已售 100,000+</div>
+    </a>
+    <a class="product" href="https://s.shopee.tw/80FE1w57Is" target="_blank" rel="sponsored noopener noreferrer">
+      <h3>防風德絨觸控騎車保暖手套</h3>
+      <div class="meta"><span class="price">NT$ 99</span><span>★ 5.0</span>　已售 50</div>
+    </a>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>本站部分連結為蝦皮分潤連結，透過連結購買不會增加你的價格。</p>
+    <p>商品價格、規格與庫存以蝦皮商品頁當下顯示為準。</p>
+  </div>
+</footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "69a7a908b4c24fceb132727a56946ad5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
