@@ -1,8 +1,20 @@
 {
-  "updated_at_taipei": "2026-12-24T22:35:15.972689+08:00",
+  "updated_at_taipei": "2026-12-25T18:10:23.670027+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
+      {
+        "id": "18364231027223019",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhXg7KWGyEd",
+        "text": "外面下大雨鞋子直接泡水，回到租屋處整雙濕透黏答答超崩潰。鞋子濕掉你們是繼續塞報紙，還是直接拿烘鞋機出來轟？",
+        "timestamp": "2026-12-25T10:00:59+0000"
+      },
+      {
+        "id": "18055435286822136",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhWjE0YG0UE",
+        "text": "每次騎車出門才騎到路口，手套就已經完全擋不住那種滲進骨頭裡的冷。偏偏外套口袋又沒拉鍊，每次紅燈想把僵掉的手挖出來取暖都超狼狽。你們騎車通勤都用哪一招才能保住手指知覺？",
+        "timestamp": "2026-12-25T01:00:33+0000"
+      },
       {
         "id": "18119810804159630",
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhUS9anlm8y",
@@ -34,7 +46,7 @@
         "timestamp": "2026-12-22T16:32:14+0000"
       }
     ],
-    "post_count": 5,
+    "post_count": 7,
     "insights": [
       {
         "id": "17841412405597470/insights/views/day",
@@ -42,12 +54,12 @@
         "period": "day",
         "values": [
           {
-            "value": 234,
-            "end_time": "2026-12-23T08:00:00+0000"
+            "value": 20,
+            "end_time": "2026-12-24T08:00:00+0000"
           },
           {
-            "value": 3,
-            "end_time": "2026-12-24T08:00:00+0000"
+            "value": 0,
+            "end_time": "2026-12-25T08:00:00+0000"
           }
         ],
         "title": "views",
