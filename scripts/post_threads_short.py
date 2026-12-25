@@ -304,7 +304,7 @@ def choose_topic(
             raise RuntimeError(f"Unknown topic: {forced_topic}")
         topic = TOPIC_BY_ID[forced_topic]
     else:
-        order = [topic["id"] for topic in TOPIC_BANK]
+        order = ["scooter_commute", "rental_appliance", "charging_desk", "cheap_vs_once"]
         last_id = ""
         for entry in reversed(recent_entries):
             last_id = infer_topic_id(entry)
