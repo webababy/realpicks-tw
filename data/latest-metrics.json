@@ -1,8 +1,20 @@
 {
-  "updated_at_taipei": "2026-12-25T18:10:23.670027+08:00",
+  "updated_at_taipei": "2026-12-26T18:10:24.695320+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
+      {
+        "id": "18097610075516103",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhaFr8JFhf8",
+        "text": "每次垃圾袋才裝到一半，那個底部的縫線就直接裂開，湯湯水水漏出來真的會理智斷線。你們日常消耗品是隨便買便宜的頂著用，還是會乖乖買貴一點但比較厚的那種？",
+        "timestamp": "2026-12-26T10:00:43+0000"
+      },
+      {
+        "id": "18120180728037721",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhZH3pooXYO",
+        "text": "每次充電線用到最後都在比誰喬的角度比較精準，接頭那邊軟掉接觸不良真的超煩。你們是壞了再換一條便宜的，還是一次買好一點？",
+        "timestamp": "2026-12-26T01:00:33+0000"
+      },
       {
         "id": "18364231027223019",
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhXg7KWGyEd",
@@ -46,7 +58,7 @@
         "timestamp": "2026-12-22T16:32:14+0000"
       }
     ],
-    "post_count": 7,
+    "post_count": 9,
     "insights": [
       {
         "id": "17841412405597470/insights/views/day",
@@ -54,12 +66,12 @@
         "period": "day",
         "values": [
           {
-            "value": 20,
-            "end_time": "2026-12-24T08:00:00+0000"
+            "value": 38,
+            "end_time": "2026-12-25T08:00:00+0000"
           },
           {
-            "value": 0,
-            "end_time": "2026-12-25T08:00:00+0000"
+            "value": 1,
+            "end_time": "2026-12-26T08:00:00+0000"
           }
         ],
         "title": "views",
