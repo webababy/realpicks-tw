@@ -1,8 +1,20 @@
 {
-  "updated_at_taipei": "2026-12-26T18:10:24.695320+08:00",
+  "updated_at_taipei": "2026-12-27T18:10:23.326306+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
+      {
+        "id": "18143179948632239",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/Dhcqe7fHKGJ",
+        "text": "租屋處這幾天冷到棉被根本捂不熱，每次半夜醒來腳都還是冰塊，縮在角落完全睡不著。你們晚上睡覺是電熱毯派，還是棉被加厚派？",
+        "timestamp": "2026-12-27T10:00:44+0000"
+      },
+      {
+        "id": "17899090638435909",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhbsqbKEe78",
+        "text": "每次騎車停紅燈想滑一下手機看導航，偏偏手上那副防風手套厚到不行，根本完全感應不到螢幕，每次都要脫掉重戴超麻煩。你們冬天騎車是厚手套派，還是能觸控的薄手套派？",
+        "timestamp": "2026-12-27T01:00:32+0000"
+      },
       {
         "id": "18097610075516103",
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhaFr8JFhf8",
@@ -50,15 +62,9 @@
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhRvfB8kSNP",
         "text": "租屋的冬天真的很煩\n被窩要躺好久才會暖，暖氣又捨不得開整晚\n白天去公司，辦公桌底下那塊也是冷的\n\n最近在看 USB 發熱披肩跟石墨烯發熱背心\n三檔溫控、可以水洗，這種局部加熱的比較對我的狀況\n\n不過會發熱的東西我一定先看有沒有檢驗、有沒有定時斷電\n能不能拆洗也會一起看\n\n你們冬天最冷的是被窩，還是辦公室的腳？",
         "timestamp": "2026-12-23T04:12:48+0000"
-      },
-      {
-        "id": "18102115058429989",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhQfUgBnzq6",
-        "text": "脆友，12/25 開始要冷了，手腳冰冷的人準備好了嗎\n\n我每次挑暖手寶都只看三件事：\n能不能拆開、續航寫多久、溫度有幾段\n想順便幫手機充電的，再看有沒有寫可以當行動電源\n\n暖暖包便宜但用完就丟，暖手寶可以重複充\n蝦皮上大概 NT$158～680，價差不小，照自己的用法挑就好\n\n想問大家，你們冬天是暖暖包派還是暖手寶派？",
-        "timestamp": "2026-12-22T16:32:14+0000"
       }
     ],
-    "post_count": 9,
+    "post_count": 10,
     "insights": [
       {
         "id": "17841412405597470/insights/views/day",
@@ -66,12 +72,12 @@
         "period": "day",
         "values": [
           {
-            "value": 38,
-            "end_time": "2026-12-25T08:00:00+0000"
+            "value": 25,
+            "end_time": "2026-12-26T08:00:00+0000"
           },
           {
             "value": 1,
-            "end_time": "2026-12-26T08:00:00+0000"
+            "end_time": "2026-12-27T08:00:00+0000"
           }
         ],
         "title": "views",
