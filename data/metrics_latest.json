@@ -1,5 +1,5 @@
 {
-  "updated_at_taipei": "2026-12-27T18:10:23.326306+08:00",
+  "updated_at_taipei": "2026-12-28T00:36:14.998538+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
@@ -76,7 +76,7 @@
             "end_time": "2026-12-26T08:00:00+0000"
           },
           {
-            "value": 1,
+            "value": 70,
             "end_time": "2026-12-27T08:00:00+0000"
           }
         ],
@@ -100,7 +100,7 @@
         "title": "replies",
         "description": "The number of replies on your posts.",
         "total_value": {
-          "value": 0
+          "value": 1
         }
       },
       {
@@ -134,6 +134,13 @@
         }
       }
     ]
+  },
+  "threads_token_check": {
+    "username": "realpicks.tw",
+    "keyword_search_ok": false,
+    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AFVME4gnu7xxzQ4iT-eJY-9\"}}",
+    "replies_ok": true,
+    "replies_results": 1
   },
   "instagram": {
     "errors": [],
