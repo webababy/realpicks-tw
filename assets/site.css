@@ -366,3 +366,30 @@ tbody th { white-space: nowrap; width: auto; }
   .product .thumb { width: 52px; height: 52px; font-size: 1.5rem; }
   .product .go { grid-column: 2; }
 }
+
+/* 2026-12-28 設計優化（landing_page_chain＋ui_design_qc）：層次、節奏、結尾 CTA */
+.hero-points {
+  display: flex; flex-wrap: wrap; gap: 8px 22px;
+  list-style: none; margin: 26px 0 0; padding: 18px 0 0;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem;
+}
+.hero-points b { color: var(--accent); font-size: 1.15rem; margin-right: 2px; }
+.hero-photo img { aspect-ratio: 4 / 3.6; border: 1px solid var(--line); }
+#kits {
+  background: linear-gradient(180deg, #101B30, #0E1626);
+  border: 1px solid var(--line); border-radius: 28px;
+  padding: 34px 26px 30px; margin-top: 36px;
+}
+@media (max-width: 560px) { #kits { padding: 26px 16px 22px; border-radius: 20px; } }
+.pill { color: #141414; background: var(--accent); }
+.product { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.product:hover { transform: translateY(-2px); border-color: var(--accent); }
+.product .go::after { content: " →"; }
+.guide-card:hover { border-color: var(--accent); }
+.foot-cta { padding: 8px 0 26px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.foot-brand { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
+.foot-brand span { font-family: var(--sans); font-size: .9rem; color: var(--accent); }
+.foot-cta p { margin: 0 0 16px; max-width: 34em; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero > div, .hero-photo { animation: rise .7s ease both; }
+.hero-photo { animation-delay: .12s; }
