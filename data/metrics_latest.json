@@ -1,5 +1,5 @@
 {
-  "updated_at_taipei": "2026-12-28T00:36:14.998538+08:00",
+  "updated_at_taipei": "2026-12-28T00:54:48.501698+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
@@ -138,7 +138,7 @@
   "threads_token_check": {
     "username": "realpicks.tw",
     "keyword_search_ok": false,
-    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AFVME4gnu7xxzQ4iT-eJY-9\"}}",
+    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AA-TSRQfVqDy8kK1ICuXDuV\"}}",
     "replies_ok": true,
     "replies_results": 1
   },
