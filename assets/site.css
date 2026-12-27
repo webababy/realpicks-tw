@@ -409,3 +409,5 @@ tbody th { white-space: nowrap; width: auto; }
   .product .go { grid-column: auto; }
   .product h3 { font-size: .94rem; }
 }
+
+#kits, #guides { scroll-margin-top: 84px; }
