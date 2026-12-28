@@ -1,8 +1,20 @@
 {
-  "updated_at_taipei": "2026-12-28T00:54:48.501698+08:00",
+  "updated_at_taipei": "2026-12-28T18:10:24.470515+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
+      {
+        "id": "18162526834533788",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhfPRpBFfZS",
+        "text": "每次出門遇到突如其來的大雨，那種傘骨一翻開就直接開花的畫面真的超尷尬。重點是走沒幾步路骨架就歪掉，丟掉也不是繼續用也不是。你們雨傘是買路邊便宜的一直換，還是買貴一點用很久？",
+        "timestamp": "2026-12-28T10:00:43+0000"
+      },
+      {
+        "id": "18438801325147448",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DheRdBEGxI2",
+        "text": "每次多孔充電頭明明寫著超高瓦數，結果手機跟行動電源同時插上去，充電速度直接慢到懷疑人生。你們買的時候是看總瓦數，還是看單孔輸出？",
+        "timestamp": "2026-12-28T01:00:30+0000"
+      },
       {
         "id": "18143179948632239",
         "permalink": "https://www.threads.com/@realpicks.tw/post/Dhcqe7fHKGJ",
@@ -50,18 +62,6 @@
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhTHMhZlihB",
         "text": "每次洗完衣服看到陽台那排排站的濕衣物，心裡就先涼了一半。尤其是厚棉T晾在室內兩天摸起來還是冰的，真的很懷疑人生。你們在租屋處都怎麼處理這種甩不乾的天氣？",
         "timestamp": "2026-12-23T16:59:13+0000"
-      },
-      {
-        "id": "18158691268527223",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhSaw-9Fju3",
-        "text": "北部冬天對租屋族真的超不友善。\n\n衣服洗完晾在房間，三天過去摸起來還是冰的，穿出門還隱約有一股悶悶的潮味。\n最崩潰的是通勤淋雨回家，鞋子塞滿報紙放到隔天還是濕的，穿一整天下來那個味道自己都受不了。\n\n認真問，沒陽台又沒空間放除濕機的人，到底怎麼撐過北部冬天？",
-        "timestamp": "2026-12-23T10:30:59+0000"
-      },
-      {
-        "id": "18106133087420937",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhRvfB8kSNP",
-        "text": "租屋的冬天真的很煩\n被窩要躺好久才會暖，暖氣又捨不得開整晚\n白天去公司，辦公桌底下那塊也是冷的\n\n最近在看 USB 發熱披肩跟石墨烯發熱背心\n三檔溫控、可以水洗，這種局部加熱的比較對我的狀況\n\n不過會發熱的東西我一定先看有沒有檢驗、有沒有定時斷電\n能不能拆洗也會一起看\n\n你們冬天最冷的是被窩，還是辦公室的腳？",
-        "timestamp": "2026-12-23T04:12:48+0000"
       }
     ],
     "post_count": 10,
@@ -72,12 +72,12 @@
         "period": "day",
         "values": [
           {
-            "value": 25,
-            "end_time": "2026-12-26T08:00:00+0000"
+            "value": 246,
+            "end_time": "2026-12-27T08:00:00+0000"
           },
           {
-            "value": 70,
-            "end_time": "2026-12-27T08:00:00+0000"
+            "value": 3,
+            "end_time": "2026-12-28T08:00:00+0000"
           }
         ],
         "title": "views",
@@ -100,7 +100,7 @@
         "title": "replies",
         "description": "The number of replies on your posts.",
         "total_value": {
-          "value": 1
+          "value": 0
         }
       },
       {
@@ -138,9 +138,9 @@
   "threads_token_check": {
     "username": "realpicks.tw",
     "keyword_search_ok": false,
-    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AA-TSRQfVqDy8kK1ICuXDuV\"}}",
+    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AvrJNCo5ptNyWYsyzsWgIOm\"}}",
     "replies_ok": true,
-    "replies_results": 1
+    "replies_results": 0
   },
   "instagram": {
     "errors": [],
