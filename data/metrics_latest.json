@@ -1,8 +1,20 @@
 {
-  "updated_at_taipei": "2026-12-28T18:10:24.470515+08:00",
+  "updated_at_taipei": "2026-12-29T18:10:26.217137+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
+      {
+        "id": "18162246475455134",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/Dhh0E1LFvAK",
+        "text": "坐在電腦前打報告手指僵到快沒知覺，鍵盤敲下去都覺得自己快變殘障。你們在家做事是握暖手寶，還是戴手套硬撐？",
+        "timestamp": "2026-12-29T10:00:45+0000"
+      },
+      {
+        "id": "18031922636933558",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/Dhg2QTgjm7J",
+        "text": "每次穿雨衣騎車出門，明明拉鍊都拉好了，結果到公司才發現脖子跟袖口全濕透，裡面衣服照樣黏在身上。你們雨衣進水是買太短的兩截式，還是穿法有問題？",
+        "timestamp": "2026-12-29T01:00:34+0000"
+      },
       {
         "id": "18162526834533788",
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhfPRpBFfZS",
@@ -50,18 +62,6 @@
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhWjE0YG0UE",
         "text": "每次騎車出門才騎到路口，手套就已經完全擋不住那種滲進骨頭裡的冷。偏偏外套口袋又沒拉鍊，每次紅燈想把僵掉的手挖出來取暖都超狼狽。你們騎車通勤都用哪一招才能保住手指知覺？",
         "timestamp": "2026-12-25T01:00:33+0000"
-      },
-      {
-        "id": "18119810804159630",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhUS9anlm8y",
-        "text": "冬天早上騎車最崩潰的不是冷，是等紅燈手僵到連方向燈都按不下去\n\n買太厚的手套又完全滑不動手機，每次停路邊看導航或回訊息都要整隻脫掉，脫完手指直接變冰棒\n\n後來乾脆折衷：騎車戴防風觸控手套、外套口袋塞一包軍人暖暖包，至少停紅燈手伸進去十秒就能復活\n\n各位機車族寒流來都怎麼撐的？真的有人會裝那種把手防風套嗎，還是大家都硬扛？",
-        "timestamp": "2026-12-24T04:01:15+0000"
-      },
-      {
-        "id": "17922565509259171",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhTHMhZlihB",
-        "text": "每次洗完衣服看到陽台那排排站的濕衣物，心裡就先涼了一半。尤其是厚棉T晾在室內兩天摸起來還是冰的，真的很懷疑人生。你們在租屋處都怎麼處理這種甩不乾的天氣？",
-        "timestamp": "2026-12-23T16:59:13+0000"
       }
     ],
     "post_count": 10,
@@ -72,12 +72,12 @@
         "period": "day",
         "values": [
           {
-            "value": 246,
-            "end_time": "2026-12-27T08:00:00+0000"
+            "value": 131,
+            "end_time": "2026-12-28T08:00:00+0000"
           },
           {
-            "value": 3,
-            "end_time": "2026-12-28T08:00:00+0000"
+            "value": 5,
+            "end_time": "2026-12-29T08:00:00+0000"
           }
         ],
         "title": "views",
@@ -138,9 +138,9 @@
   "threads_token_check": {
     "username": "realpicks.tw",
     "keyword_search_ok": false,
-    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AvrJNCo5ptNyWYsyzsWgIOm\"}}",
+    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"Axf2J0heVXDTp2ntJfAVGrE\"}}",
     "replies_ok": true,
-    "replies_results": 0
+    "replies_results": 1
   },
   "instagram": {
     "errors": [],
