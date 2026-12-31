@@ -1,8 +1,20 @@
 {
-  "updated_at_taipei": "2026-12-30T18:10:24.067372+08:00",
+  "updated_at_taipei": "2026-12-31T18:10:26.065341+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
+      {
+        "id": "18159392137554419",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/Dhm9qvClhqs",
+        "text": "辦公室冷氣開到跟冷凍庫一樣，每次坐不到一小時肩膀就開始僵硬發酸，連打字都覺得快變五十肩。你們上班遇到冷氣太強是披電熱披肩，還是多穿一件外套？",
+        "timestamp": "2026-12-31T10:00:46+0000"
+      },
+      {
+        "id": "18206624827383581",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/Dhl_12RFt6i",
+        "text": "每次停紅燈一呼吸，安全帽鏡片直接白茫茫一片完全看不見路，只能把鏡片掀開冷風狂灌。你們安全帽起霧是貼防霧片派，還是騎車只開一小縫派？",
+        "timestamp": "2026-12-31T01:00:31+0000"
+      },
       {
         "id": "18141090556818139",
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhkY3gKIHAm",
@@ -50,18 +62,6 @@
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhbsqbKEe78",
         "text": "每次騎車停紅燈想滑一下手機看導航，偏偏手上那副防風手套厚到不行，根本完全感應不到螢幕，每次都要脫掉重戴超麻煩。你們冬天騎車是厚手套派，還是能觸控的薄手套派？",
         "timestamp": "2026-12-27T01:00:32+0000"
-      },
-      {
-        "id": "18097610075516103",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhaFr8JFhf8",
-        "text": "每次垃圾袋才裝到一半，那個底部的縫線就直接裂開，湯湯水水漏出來真的會理智斷線。你們日常消耗品是隨便買便宜的頂著用，還是會乖乖買貴一點但比較厚的那種？",
-        "timestamp": "2026-12-26T10:00:43+0000"
-      },
-      {
-        "id": "18120180728037721",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhZH3pooXYO",
-        "text": "每次充電線用到最後都在比誰喬的角度比較精準，接頭那邊軟掉接觸不良真的超煩。你們是壞了再換一條便宜的，還是一次買好一點？",
-        "timestamp": "2026-12-26T01:00:33+0000"
       }
     ],
     "post_count": 10,
@@ -72,12 +72,12 @@
         "period": "day",
         "values": [
           {
-            "value": 80,
-            "end_time": "2026-12-29T08:00:00+0000"
+            "value": 196,
+            "end_time": "2026-12-30T08:00:00+0000"
           },
           {
-            "value": 3,
-            "end_time": "2026-12-30T08:00:00+0000"
+            "value": 12,
+            "end_time": "2026-12-31T08:00:00+0000"
           }
         ],
         "title": "views",
@@ -138,9 +138,9 @@
   "threads_token_check": {
     "username": "realpicks.tw",
     "keyword_search_ok": false,
-    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AEHOad4481ENBBg-GRtjyFw\"}}",
+    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"APf5IOApsXblCjFPIezvLK3\"}}",
     "replies_ok": true,
-    "replies_results": 0
+    "replies_results": 1
   },
   "instagram": {
     "errors": [],
