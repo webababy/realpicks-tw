@@ -1,8 +1,20 @@
 {
-  "updated_at_taipei": "2026-12-31T18:10:26.065341+08:00",
+  "updated_at_taipei": "2027-01-01T18:10:22.889426+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
+      {
+        "id": "18158920957556526",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhpicqGFnuJ",
+        "text": "每次為了省錢買了一堆便宜的替代品，結果不是不好用就是馬上壞，最後算下來花的錢反而比直接買原廠的還多。你們是那種痛過一次就乖乖買貴的，還是每次都抱著僥倖心態繼續買便宜的？",
+        "timestamp": "2027-01-01T10:00:39+0000"
+      },
+      {
+        "id": "18112544057529907",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhokosnpLY-",
+        "text": "每次行動電源充飽放進包包，過幾天拿出來想救急才發現早就自己漏電漏到乾掉。你們是出門前一定會重新確認電量，還是覺得放著不用本來就會自然耗電？",
+        "timestamp": "2027-01-01T01:00:31+0000"
+      },
       {
         "id": "18159392137554419",
         "permalink": "https://www.threads.com/@realpicks.tw/post/Dhm9qvClhqs",
@@ -50,18 +62,6 @@
         "permalink": "https://www.threads.com/@realpicks.tw/post/DheRdBEGxI2",
         "text": "每次多孔充電頭明明寫著超高瓦數，結果手機跟行動電源同時插上去，充電速度直接慢到懷疑人生。你們買的時候是看總瓦數，還是看單孔輸出？",
         "timestamp": "2026-12-28T01:00:30+0000"
-      },
-      {
-        "id": "18143179948632239",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/Dhcqe7fHKGJ",
-        "text": "租屋處這幾天冷到棉被根本捂不熱，每次半夜醒來腳都還是冰塊，縮在角落完全睡不著。你們晚上睡覺是電熱毯派，還是棉被加厚派？",
-        "timestamp": "2026-12-27T10:00:44+0000"
-      },
-      {
-        "id": "17899090638435909",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhbsqbKEe78",
-        "text": "每次騎車停紅燈想滑一下手機看導航，偏偏手上那副防風手套厚到不行，根本完全感應不到螢幕，每次都要脫掉重戴超麻煩。你們冬天騎車是厚手套派，還是能觸控的薄手套派？",
-        "timestamp": "2026-12-27T01:00:32+0000"
       }
     ],
     "post_count": 10,
@@ -72,12 +72,12 @@
         "period": "day",
         "values": [
           {
-            "value": 196,
-            "end_time": "2026-12-30T08:00:00+0000"
+            "value": 132,
+            "end_time": "2026-12-31T08:00:00+0000"
           },
           {
-            "value": 12,
-            "end_time": "2026-12-31T08:00:00+0000"
+            "value": 3,
+            "end_time": "2027-01-01T08:00:00+0000"
           }
         ],
         "title": "views",
@@ -138,9 +138,9 @@
   "threads_token_check": {
     "username": "realpicks.tw",
     "keyword_search_ok": false,
-    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"APf5IOApsXblCjFPIezvLK3\"}}",
+    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AZ-2MAdtr2btossBxuvumpl\"}}",
     "replies_ok": true,
-    "replies_results": 1
+    "replies_results": 0
   },
   "instagram": {
     "errors": [],
