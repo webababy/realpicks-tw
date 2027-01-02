@@ -1,8 +1,20 @@
 {
-  "updated_at_taipei": "2027-01-01T18:10:22.889426+08:00",
+  "updated_at_taipei": "2027-01-02T18:10:19.037155+08:00",
   "threads": {
     "errors": [],
     "recent_posts": [
+      {
+        "id": "18423707464094334",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhsHP0clSUg",
+        "text": "坐在桌前打報告，手冷到滑鼠都快握不住，鍵盤敲起來有夠僵硬。你們在家做事是握暖手寶，還是戴手套硬撐？",
+        "timestamp": "2027-01-02T10:00:41+0000"
+      },
+      {
+        "id": "18666660346057361",
+        "permalink": "https://www.threads.com/@realpicks.tw/post/DhrJbGdoxO2",
+        "text": "每次戴全罩安全帽出門遇到下雨或天冷，只要停紅燈停下來，鏡片裡面瞬間起霧白茫茫一片，完全看不到前面。你們安全帽除霧是貼防霧片派，還是騎車習慣開一小縫派？",
+        "timestamp": "2027-01-02T01:00:28+0000"
+      },
       {
         "id": "18158920957556526",
         "permalink": "https://www.threads.com/@realpicks.tw/post/DhpicqGFnuJ",
@@ -50,18 +62,6 @@
         "permalink": "https://www.threads.com/@realpicks.tw/post/Dhg2QTgjm7J",
         "text": "每次穿雨衣騎車出門，明明拉鍊都拉好了，結果到公司才發現脖子跟袖口全濕透，裡面衣服照樣黏在身上。你們雨衣進水是買太短的兩截式，還是穿法有問題？",
         "timestamp": "2026-12-29T01:00:34+0000"
-      },
-      {
-        "id": "18162526834533788",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DhfPRpBFfZS",
-        "text": "每次出門遇到突如其來的大雨，那種傘骨一翻開就直接開花的畫面真的超尷尬。重點是走沒幾步路骨架就歪掉，丟掉也不是繼續用也不是。你們雨傘是買路邊便宜的一直換，還是買貴一點用很久？",
-        "timestamp": "2026-12-28T10:00:43+0000"
-      },
-      {
-        "id": "18438801325147448",
-        "permalink": "https://www.threads.com/@realpicks.tw/post/DheRdBEGxI2",
-        "text": "每次多孔充電頭明明寫著超高瓦數，結果手機跟行動電源同時插上去，充電速度直接慢到懷疑人生。你們買的時候是看總瓦數，還是看單孔輸出？",
-        "timestamp": "2026-12-28T01:00:30+0000"
       }
     ],
     "post_count": 10,
@@ -72,12 +72,12 @@
         "period": "day",
         "values": [
           {
-            "value": 132,
-            "end_time": "2026-12-31T08:00:00+0000"
+            "value": 621,
+            "end_time": "2027-01-01T08:00:00+0000"
           },
           {
-            "value": 3,
-            "end_time": "2027-01-01T08:00:00+0000"
+            "value": 30,
+            "end_time": "2027-01-02T08:00:00+0000"
           }
         ],
         "title": "views",
@@ -138,9 +138,9 @@
   "threads_token_check": {
     "username": "realpicks.tw",
     "keyword_search_ok": false,
-    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AZ-2MAdtr2btossBxuvumpl\"}}",
+    "keyword_search_error": "HTTP 403: {\"error\":{\"message\":\"Application does not have permission for this action\",\"code\":10,\"type\":\"THApiException\",\"fbtrace_id\":\"AwI1Owxdl-FEv0Oj25JNYiH\"}}",
     "replies_ok": true,
-    "replies_results": 0
+    "replies_results": 1
   },
   "instagram": {
     "errors": [],
